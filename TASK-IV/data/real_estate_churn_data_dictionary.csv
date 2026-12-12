@@ -1,0 +1,28 @@
+column,type,description
+customer_id,text,Unique customer ID (watch for duplicate rows)
+signup_date,date,Date joined the agency (mixed YYYY-MM-DD and DD/MM/YYYY formats)
+customer_type,category,"Tenant, Landlord, Buyer or Seller (some inconsistent casing and spelling)"
+age,integer,Customer age (some missing and impossible values)
+city,category,"Gujarat city (variants such as Baroda, Amdavad, mixed case, extra spaces)"
+property_type,category,"Apartment, Row House, Villa, Commercial, Plot"
+bhk,integer,Bedrooms (0 for Commercial and Plot)
+service_plan,category,"Basic, Standard or Premium management plan"
+tenure_months,integer,Months with the agency (some invalid values)
+monthly_rent_inr,numeric,"Monthly rent for rental customers, blank for resale (some stored as text like ₹25,000)"
+property_value_lakh_inr,numeric,"Property value in lakh for resale customers, blank for rental"
+last_rent_hike_pct,numeric,"Rent increase at last renewal, rental customers only"
+lease_months_remaining,numeric,"Months left on lease, tenants only"
+properties_with_agency,integer,Number of properties handled by the agency for this customer
+maintenance_requests_12m,integer,Maintenance tickets raised in last 12 months
+avg_resolution_days,numeric,Average days to resolve tickets (some missing)
+complaints_12m,integer,Formal complaints in last 12 months
+late_payments_12m,integer,"Late rent payments in last 12 months, tenants only"
+payment_method,category,"UPI, Bank Transfer, Cheque, Cash, Auto Debit (some blank, N/A or lowercase)"
+agent_changes,integer,Times the assigned agent was changed
+portal_logins_90d,integer,Customer portal logins in last 90 days
+days_since_last_contact,integer,Days since last interaction with the agency
+external_listing_enquiries_90d,integer,Enquiries about competitor or outside listings in last 90 days
+referrals_made,integer,Customers referred to the agency
+retention_discount_given,binary,1 if a retention discount was offered
+satisfaction_score,numeric,Survey score 1 to 10 (some missing and out of range)
+churned,binary,Target: 1 if the customer left the agency
