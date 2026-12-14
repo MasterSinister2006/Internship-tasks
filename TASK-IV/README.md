@@ -1,44 +1,78 @@
-    *PROBLEM STATEMENT:* 
+# Real Estate Customer Churn Prediction
 
-Customer retention is an important factor in the success of a real estate agency. Losing existing customers can affect business revenue, long-term relationships, and overall growth.
+## Problem Statement
+
+Customer retention plays an important role in the growth of a real estate agency. Losing existing customers can result in reduced revenue and weakened business relationships.
 The objective of this project is to develop a Machine Learning-based Customer Churn Prediction System that identifies customers who are likely to discontinue their relationship with a real estate agency.
-The system uses historical customer information, including demographics, property details, financial records, service interactions, and customer satisfaction, to identify patterns associated with customer churn.
-The primary goal is to predict whether a customer will stay with or leave the agency, helping the business identify potential risks and take proactive retention measures.
+Using historical customer data, the system aims to identify churn patterns, understand customer behaviour, and help the agency take proactive steps to improve customer retention.
 
-    *SOLUTION:*
+## Solution
 
-To address this problem, a supervised machine learning approach is used to develop a binary classification model.
+A supervised machine learning approach is used to solve this binary classification problem.
 The project follows these steps:
-1. Data Understanding:Examine the dataset, understand its features, identify the target variable, and study the available customer information.
-2. Data Cleaning:Handle duplicate records, missing values, inconsistent categories, incorrect values, and data type issues.
-3. Exploratory Data Analysis (EDA):Analyse customer characteristics and identify patterns and relationships between customer attributes and churn.
-4. Data Preprocessing:Separate numerical and categorical features, apply appropriate encoding, handle missing values, and scale numerical features.
-5. Model Development:Implement a K-Nearest Neighbors (KNN) Classifier to predict customer churn using historical customer data.
-6. Model Evaluation:Evaluate the model using Accuracy, Precision, Recall, F1-score, and a Confusion Matrix.
-7. Model Optimization:Experiment with different K values to identify a suitable configuration based on validation performance.
-8. Business Recommendations:Use the model's predictions and identified churn patterns to suggest customer retention strategies.
-The final objective is to provide the agency with a data-driven approach to identifying customers at risk of leaving and improving customer retention.
+1. **Data Understanding:** Examine the dataset, identify relevant features, and understand the target variable.
+2. **Data Cleaning:** Remove duplicate records and handle missing values and inconsistent data.
+3. **Exploratory Data Analysis:** Analyse customer behaviour and identify patterns associated with churn.
+4. **Data Preprocessing:** Handle numerical and categorical features using imputation, encoding, and feature scaling.
+5. **Model Development:** Implement a K-Nearest Neighbors (KNN) Classifier to predict customer churn.
+6. **Model Evaluation:** Evaluate predictions using Accuracy, Precision, Recall, F1-score, and a Confusion Matrix.
+7. **Model Optimization:** Compare different K values to identify a suitable model configuration.
 
-    *BUSINESS RECOMMENDATION:*
+## Deliverables
 
-Based on the analysis, the real estate agency should focus on the following actions to improve customer retention:
-1. Improve Customer Satisfaction:Prioritize customers reporting dissatisfaction by collecting feedback, understanding their concerns, and providing personalized support.
-2. Resolve Complaints Faster:Customers with more complaints and longer issue-resolution times show higher churn rates. Improve maintenance response times and establish a proper complaint-resolution process.
-3. Strengthen Customer Relationships:Regularly follow up with customers, especially those who have not been contacted recently, to understand their needs and maintain engagement.
-4. Improve Payment Experience:Identify customers with repeated late payments and provide timely reminders, flexible payment options, or appropriate assistance.
-5. Review Basic Service Plans:The Basic plan has a higher observed churn rate than Standard and Premium plans. Review its services, pricing, and customer benefits to identify possible improvements.
-6. Introduce Early Retention Measures:Identify customers showing signs of dissatisfaction or exploring alternative properties and contact them before they decide to leave.
-7. Monitor Customer Retention:Track churn rates, customer feedback, complaint resolution times, and the effectiveness of retention campaigns regularly.
+### 1. Classification Model
 
-    *CONCLUSION:*
+A K-Nearest Neighbors (KNN) Classifier is developed to predict whether a customer will stay with or leave the agency.
+- `0` – Customer stays.
+- `1` – Customer churns.
+The model uses customer demographics, property information, payment behaviour, service interactions, and satisfaction data.
 
-The agency should shift from a reactive approach to a proactive customer retention strategy.
-- Use customer data to identify potential churn risks.
-- Prioritize dissatisfied customers and unresolved complaints.
-- Improve service quality and customer communication.
-- Introduce targeted retention strategies instead of offering discounts to everyone.
-- Regularly monitor retention performance and refine business strategies based on results.
+### Model Evaluation
 
-    **NOTE:**
+Current validation results for K = 5:
+| Metric | Score |
+|---|---:|
+| Accuracy | 68% |
+| Precision | 55% |
+| Recall | 34% |
+| F1-score | 42% |
+Different K values were also tested. K = 7 achieved the highest F1-score (43.94%) among the tested configurations.
 
-The current KNN model achieves approximately 68% accuracy and 34% recall on validation data. It requires further improvement before being relied upon for actual retention decisions. Business recommendations should therefore be supported by customer feedback and continued data analysis.
+### 2. Feature Importance and Churn Analysis
+
+Exploratory Data Analysis identified several customer attributes associated with higher churn:
+- **Customer Complaints:** Customers who churned had a higher average number of complaints.
+- **Resolution Time:** Churned customers experienced longer average complaint-resolution times.
+- **Customer Satisfaction:** Customers who churned reported lower satisfaction scores.
+- **Late Payments:** Churned customers had a higher average number of late payments.
+- **Customer Engagement:** Customers who churned had more days since their last contact with the agency.
+- **Service Plan:** Basic plan customers showed a higher churn rate (40.47%) compared with Standard (32.09%) and Premium (19.33%) customers.
+These are preliminary EDA-based indicators, not formal model-derived feature importance scores. Permutation Importance can be added for a model-based feature importance assessment.
+
+### 3. Customer Retention Actions
+
+Based on the analysis, the agency should consider the following actions:
+1. **Improve Customer Support:** Prioritize customers with repeated complaints and reduce issue-resolution times.
+2. **Strengthen Customer Engagement:** Regularly follow up with inactive customers and maintain consistent communication.
+3. **Improve Payment Experience:** Introduce timely payment reminders and flexible payment options for customers with repeated late payments.
+4. **Review Basic Plans:** Evaluate the pricing, services, and benefits offered under the Basic plan to improve customer satisfaction.
+5. **Personalized Retention:** Identify dissatisfied customers and offer solutions based on their individual concerns.
+6. **Monitor Customer Satisfaction:** Collect regular feedback and address service-related concerns before customers decide to leave.
+7. **Track Retention Performance:** Monitor churn rates and evaluate whether retention strategies are improving customer retention.
+
+## Conclusion
+
+The agency should adopt a proactive, data-driven approach rather than waiting for customers to discontinue their services.
+By identifying dissatisfied customers, improving complaint resolution, strengthening customer relationships, and reviewing service quality, the agency can take targeted steps to reduce customer churn.
+The prediction model can support these decisions by highlighting potential churn risks. However, its current recall of 34% indicates that further improvement is necessary before relying on it for actual retention decisions.
+Ultimately, combining machine learning predictions with better customer support and targeted retention strategies can help the agency build stronger customer relationships and improve long-term retention.
+
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Jupyter Notebook
